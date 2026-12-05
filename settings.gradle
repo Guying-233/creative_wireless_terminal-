@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        // Official NeoForged CDN (same layout as maven.neoforged.net/releases) -- reachable from
+        // networks where maven.neoforged.net itself is blocked.
+        maven { name = 'NeoForgedCDN'; url = 'https://neoforged.forgecdn.net/releases' }
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        maven { name = 'NeoForgedCDN'; url = 'https://neoforged.forgecdn.net/releases' }
+        // ModDevGradle pulls net.neoforged:minecraft-dependencies from this path.
+        maven {
+            name = 'NeoForgedMojangMeta'
+            url = 'https://neoforged.forgecdn.net/mojang-meta'
+            content {
+                includeModule 'net.neoforged', 'minecraft-dependencies'
+            }
+        }
+        mavenCentral()
+        maven { name = 'MinecraftLibraries'; url = 'https://libraries.minecraft.net/' }
+    }
+}
+
+rootProject.name = 'creative_wireless_terminal'

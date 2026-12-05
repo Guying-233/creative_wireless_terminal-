@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    // ModDevGradle supplies NeoForge (and its Minecraft setup) to the build.
+    id 'net.neoforged.moddev' version '2.0.101'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = project.mod_id
+}
+
+java {
+    // NeoForge 1.21.1 runs on Java 21.
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Applied Energistics 2 (NeoForge build). Kept in ./libs so the build does not depend on
+    // Modrinth's maven, whose "one artifact per version number" quirk makes AE2 resolve to the
+    // wrong loader's jar.
+    compileOnly files("libs/appliedenergistics2-19.2.20.jar")
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    // Only the version is substituted; everything else in neoforge.mods.toml is literal.
+    inputs.property 'version', project.mod_version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.mod_version
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'     : project.mod_id,
+                'Specification-Vendor'    : project.mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : project.mod_authors,
+        ])
+    }
+}

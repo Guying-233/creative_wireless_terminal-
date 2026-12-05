@@ -1,0 +1,32 @@
+modLoader="javafml"
+# Permissive on purpose: NeoForge bumps the FML language version between lines (2/3/4/...).
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="creative_wireless_terminal"
+version="${version}"
+displayName="Creative Wireless Crafting Terminal"
+authors="cwct"
+description='''Adds a creative variant of the Applied Energistics 2 Wireless Crafting Terminal that never runs out of power.'''
+
+[[dependencies.creative_wireless_terminal]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.creative_wireless_terminal]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.creative_wireless_terminal]]
+modId="ae2"
+type="required"
+versionRange="[19.2.0,)"
+ordering="AFTER"
+side="BOTH"
