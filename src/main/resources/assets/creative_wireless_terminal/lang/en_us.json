@@ -1,4 +1,8 @@
 {
   "item.creative_wireless_terminal.creative_wireless_crafting_terminal": "Creative Wireless Crafting Terminal",
-  "tooltip.creative_wireless_terminal.infinite_power": "Creative: infinite power"
+  "tooltip.creative_wireless_terminal.infinite_power": "Creative: infinite power",
+  "curios.identifier.creative_wireless_terminal": "Creative Wireless Terminal",
+  "key.categories.creative_wireless_terminal": "Creative Wireless Terminal",
+  "key.creative_wireless_terminal.open": "Open Creative Wireless Terminal",
+  "message.creative_wireless_terminal.not_found": "No Creative Wireless Terminal found in your inventory or accessory slots"
 }

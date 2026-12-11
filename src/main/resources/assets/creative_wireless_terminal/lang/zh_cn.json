@@ -1,4 +1,8 @@
 {
   "item.creative_wireless_terminal.creative_wireless_crafting_terminal": "创造无线合成终端",
-  "tooltip.creative_wireless_terminal.infinite_power": "创造模式：无限能量"
+  "tooltip.creative_wireless_terminal.infinite_power": "创造模式：无限能量",
+  "curios.identifier.creative_wireless_terminal": "创造无线终端",
+  "key.categories.creative_wireless_terminal": "创造无线终端",
+  "key.creative_wireless_terminal.open": "打开创造无线终端",
+  "message.creative_wireless_terminal.not_found": "背包和饰品栏里都没有找到创造无线合成终端"
 }

@@ -20,11 +20,55 @@ repositories {
     mavenCentral()
 }
 
+// ---------------------------------------------------------------------------------------------
+// Applied Energistics 2, fetched on demand.
+//
+// The jar is not committed to the repository. Modrinth's maven is deliberately not used: AE2
+// publishes the same version number for both loaders, so `maven.modrinth:ae2:<version>` resolves
+// to the Fabric artifact instead of the NeoForge one.
+// ---------------------------------------------------------------------------------------------
+def ae2Version = '19.2.20'
+def ae2Jar = layout.projectDirectory.file("libs/appliedenergistics2-${ae2Version}.jar").asFile
+def ae2Url = "https://cdn.modrinth.com/data/XxWD5pD3/versions/7Ac6mXbf/appliedenergistics2-${ae2Version}.jar"
+
+// Curios API -- optional integration, only needed at compile time.
+def curiosVersion = '9.6.1'
+def curiosJar = layout.projectDirectory.file("libs/curios-neoforge-${curiosVersion}.jar").asFile
+def curiosUrl = "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-${curiosVersion}%2B1.21.1.jar"
+
 dependencies {
-    // Applied Energistics 2 (NeoForge build). Kept in ./libs so the build does not depend on
-    // Modrinth's maven, whose "one artifact per version number" quirk makes AE2 resolve to the
-    // wrong loader's jar.
-    compileOnly files("libs/appliedenergistics2-19.2.20.jar")
+    compileOnly files(ae2Jar)
+    compileOnly files(curiosJar)
+}
+
+tasks.register('downloadAe2') {
+    description = 'Downloads the Applied Energistics 2 jar used for compilation into libs/'
+    group = 'setup'
+    outputs.file(ae2Jar)
+    doLast {
+        ae2Jar.parentFile.mkdirs()
+        logger.lifecycle("Downloading Applied Energistics 2 ${ae2Version} ...")
+        new URL(ae2Url).withInputStream { input ->
+            ae2Jar.withOutputStream { output -> output << input }
+        }
+    }
+}
+
+tasks.register('downloadCurios') {
+    description = 'Downloads the Curios API jar used for compilation into libs/'
+    group = 'setup'
+    outputs.file(curiosJar)
+    doLast {
+        curiosJar.parentFile.mkdirs()
+        logger.lifecycle("Downloading Curios ${curiosVersion} ...")
+        new URL(curiosUrl).withInputStream { input ->
+            curiosJar.withOutputStream { output -> output << input }
+        }
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn 'downloadAe2', 'downloadCurios'
 }
 
 neoForge {

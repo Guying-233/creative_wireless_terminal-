@@ -1,0 +1,6 @@
+{
+  "order": 210,
+  "size": 1,
+  "icon": "ae2:item/wireless_crafting_terminal",
+  "validators": ["curios:tag"]
+}

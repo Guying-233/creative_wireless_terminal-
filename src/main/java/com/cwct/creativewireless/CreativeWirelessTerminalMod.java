@@ -3,7 +3,9 @@ package com.cwct.creativewireless;
 import appeng.api.features.GridLinkables;
 import appeng.api.ids.AECreativeTabIds;
 import appeng.items.tools.powered.WirelessTerminalItem;
+import com.cwct.creativewireless.compat.CuriosIntegration;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -40,6 +42,11 @@ public final class CreativeWirelessTerminalMod {
             GridLinkables.register(item, WirelessTerminalItem.LINKABLE_HANDLER);
             LOGGER.info("Registered {} as linkable to Wireless Access Points: {}",
                     item, GridLinkables.get(item) != null);
+
+            // Curios is optional: only touch that class when the mod is present.
+            if (ModList.get().isLoaded("curios")) {
+                CuriosIntegration.registerCurio();
+            }
         });
     }
 }
